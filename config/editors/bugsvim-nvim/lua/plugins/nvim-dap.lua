@@ -60,7 +60,6 @@ return {
 
       dapui.setup() -- Set up dapui
 
-
       dap.listeners.after.event_initialized['dapui_config'] = function()
         dapui.open()
       end

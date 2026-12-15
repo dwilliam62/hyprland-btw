@@ -12,14 +12,15 @@ vim.api.nvim_create_autocmd('User', {
   end,
 })
 
-
 -- Highlight the yanked text for 200ms
+-- vim.hl.hl_op replaces vim.hl.on_yank in NeoVim 0.13; keep 0.12 support.
+local highlight_op = vim.fn.has 'nvim-0.13' == 1 and vim.hl.hl_op or vim.hl.on_yank
 local highlight_yank_group = vim.api.nvim_create_augroup('HighlightYank', {})
 vim.api.nvim_create_autocmd('TextYankPost', {
   group = highlight_yank_group,
   pattern = '*',
   callback = function()
-    vim.hl.on_yank {
+    highlight_op {
       higroup = 'IncSearch',
       timeout = 200,
     }
@@ -33,7 +34,6 @@ vim.api.nvim_create_autocmd('LspAttach', {
   group = lsp_on_attach_group,
   callback = on_attach,
 })
-
 
 -- Pretty lsp progress notification
 ---@type table<number, {token:lsp.ProgressToken, msg:string, done:boolean}[]>

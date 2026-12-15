@@ -4,11 +4,9 @@
 --   > github: https://github.com/bash-lsp/bash-language-server
 -- ================================================================================================
 
---- @param capabilities table LSP client capabilities (typically from blink-cmp or similar)
 --- @return nil
-return function(capabilities)
+return function()
   vim.lsp.config('bashls', {
-    capabilities = capabilities,
     filetypes = { 'sh', 'bash', 'zsh' },
   })
 end

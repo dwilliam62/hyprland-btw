@@ -5,12 +5,10 @@
 --   > github: https://github.com/hyprwm/hyprland-protocols
 -- ================================================================================================
 
---- @param capabilities table LSP client capabilities (typically from blink-cmp or similar)
 --- @return nil
-return function(capabilities)
+return function()
   vim.lsp.config('hyprls', {
     cmd = { 'hyprls' },
-    capabilities = capabilities,
     filetypes = { 'hyprland' },
   })
 end

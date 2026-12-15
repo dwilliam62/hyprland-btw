@@ -4,12 +4,10 @@
 --   > github: https://github.com/LuaLS/lua-language-server
 -- ================================================================================================
 
---- @param capabilities table LSP client capabilities (typically from blink-cmp or similar)
 --- @return nil
-return function(capabilities)
+return function()
   vim.lsp.config('lua_ls', {
     cmd = { 'lua-language-server' },
-    capabilities = capabilities,
     settings = {
       Lua = {
         diagnostics = {

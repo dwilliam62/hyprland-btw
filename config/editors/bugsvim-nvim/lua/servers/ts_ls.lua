@@ -4,11 +4,9 @@
 --   > github: https://github.com/typescript-language-server/typescript-language-server
 -- ================================================================================================
 
---- @param capabilities table LSP client capabilities (typically from blink-cmp or similar)
 --- @return nil
-return function(capabilities)
+return function()
   vim.lsp.config('ts_ls', {
-    capabilities = capabilities,
     filetypes = {
       'typescript',
       'javascript',

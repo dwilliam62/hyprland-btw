@@ -32,7 +32,6 @@ return {
     'saghen/blink.cmp', -- Allows extra capabilities provided by blink.cmp
   },
   config = function()
-    require('utils.diagnostics').setup()
     require 'servers'
   end,
 }

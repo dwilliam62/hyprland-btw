@@ -69,7 +69,7 @@ return {
               local name = vim.fn.fnamemodify(path, ':t')
               local choice = vim.fn.confirm('Delete ' .. name .. '?', '&Yes\n&No', 2)
               if choice == 1 then
-                local stat = vim.loop.fs_stat(path)
+                local stat = vim.uv.fs_stat(path)
                 local ok, err
                 if stat and stat.type == 'directory' then
                   ok, err = pcall(vim.fn.delete, path, 'rf')
@@ -79,9 +79,9 @@ return {
 
                 if ok then
                   Snacks.notify.info('Deleted: ' .. name, { title = 'Explorer' })
-                  picker:find({
+                  picker:find {
                     on_done = function() end,
-                  })
+                  }
                 else
                   Snacks.notify.error('Failed to delete: ' .. tostring(err), { title = 'Explorer' })
                 end
@@ -233,7 +233,7 @@ return {
   -- (Snacks.health reports "is not set to Snacks.input/select"), so assert them
   -- right after setup.
   config = function(_, opts)
-    local snacks = require('snacks')
+    local snacks = require 'snacks'
     snacks.setup(opts)
 
     if opts.input == nil or opts.input.enabled ~= false then

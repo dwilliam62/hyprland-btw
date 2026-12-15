@@ -1,14 +1,14 @@
 local M = {}
 
 local diagnostic_signs = {
-  Error = " ",
-  Warn = " ",
-  Hint = "",
-  Info = "",
+  Error = ' ',
+  Warn = ' ',
+  Hint = '',
+  Info = '',
 }
 
 M.setup = function()
-  vim.diagnostic.config({
+  vim.diagnostic.config {
     -- Show signs in the gutter
     signs = {
       text = {
@@ -18,10 +18,10 @@ M.setup = function()
         [vim.diagnostic.severity.HINT] = diagnostic_signs.Hint,
       },
       numhl = {
-        [vim.diagnostic.severity.ERROR] = "DiagnosticSignError",
-        [vim.diagnostic.severity.WARN] = "DiagnosticSignWarn",
-        [vim.diagnostic.severity.INFO] = "DiagnosticSignInfo",
-        [vim.diagnostic.severity.HINT] = "DiagnosticSignHint",
+        [vim.diagnostic.severity.ERROR] = 'DiagnosticSignError',
+        [vim.diagnostic.severity.WARN] = 'DiagnosticSignWarn',
+        [vim.diagnostic.severity.INFO] = 'DiagnosticSignInfo',
+        [vim.diagnostic.severity.HINT] = 'DiagnosticSignHint',
       },
       linehl = false,
     },
@@ -30,18 +30,18 @@ M.setup = function()
       prefix = '●',
       spacing = 2,
       severity = {
-        min = vim.diagnostic.severity.HINT,  -- Show all severity levels
+        min = vim.diagnostic.severity.HINT, -- Show all severity levels
       },
     },
     -- Underline errors
     underline = true,
     -- Show diagnostic in floating window on hover
     float = {
-      source = "always",
+      source = 'always',
     },
     severity_sort = true,
     update_in_insert = false,
-  })
+  }
 end
 
 return M

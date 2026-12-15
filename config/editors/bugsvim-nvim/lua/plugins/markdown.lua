@@ -4,8 +4,8 @@
 -- LINKS: markdown.nvim    https://github.com/tadmccorkle/markdown.nvim
 -- ================================================================================================
 return {
-  "tadmccorkle/markdown.nvim",
-  ft = "markdown",
+  'tadmccorkle/markdown.nvim',
+  ft = 'markdown',
   opts = {
     -- Checkbox options
     checkbox = {

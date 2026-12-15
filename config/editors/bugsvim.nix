@@ -12,6 +12,16 @@ in {
     enable = false;
   };
 
+  # bugsvim upstream requires NeoVim 0.12+ and is compatible with 0.13+.
+  # Do not pin neovim here: nixpkgs currently ships 0.12.7, and 0.13.x will
+  # arrive with the next nixpkgs bump.
+  assertions = [
+    {
+      assertion = lib.versionAtLeast pkgs.neovim.version "0.12";
+      message = "bugsvim requires NeoVim 0.12 or newer (found ${pkgs.neovim.version}).";
+    }
+  ];
+
   # Install Neovim + required tools via packages so lazy.nvim can manage config
   home.packages = with pkgs; [
     neovim
@@ -26,6 +36,17 @@ in {
     vscode-langservers-extracted # html, css, json, eslint
     nil # Nix LSP
     hyprls
+    gopls # Go LSP (lua/servers/gopls.lua)
+    zls # Zig LSP (lua/servers/zls.lua)
+
+    # Language toolchains
+    # gopls shells out to the go toolchain, and zls expects zig. 'zig fmt' is
+    # the formatter conform runs for zig buffers (zigfmt).
+    go
+    zig
+    gotools # goimports (gofmt itself ships with the go toolchain)
+    rustc
+    cargo
 
     # Formatters
     stylua
@@ -43,6 +64,7 @@ in {
     luajitPackages.luacheck
     cpplint
     clippy # rust linter
+    golangci-lint # Go linter (lua/plugins/nvim-lint.lua)
 
     # Additional tools
     ripgrep

@@ -16,6 +16,51 @@
       config with `mango -p` and exercise the merge behaviour
 
 - Updated:
+  - `bugsvim` synced to upstream NeoVim 0.13-compatible revision (`b59910f`)
+    - Upstream commits `054f261` ("Added NVIM v13.x compatibility and
+      improvements", tested on NeoVim 0.13.0 and 0.12.6/0.12.7) and `b59910f`
+      ("Fixed checkhealth errors"); `config/editors/bugsvim-nvim/` is now
+      identical to upstream `nvim/` (`diff -rq` shows no differences)
+    - `lua/config/autocmds.lua`: the `TextYankPost` highlight checks
+      `vim.fn.has('nvim-0.13')` and calls `vim.hl.hl_op` on NeoVim 0.13+,
+      keeping `vim.hl.on_yank` on 0.12, so the deprecated 0.13 call is gone
+      without breaking 0.12
+    - `lua/servers/init.lua`: shared LSP capabilities are set once with
+      `vim.lsp.config('*', { capabilities = capabilities })`; all 13 server
+      modules (`bashls`, `clangd`, `cssls`, `gopls`, `html`, `hyprls`,
+      `lua_ls`, `nil_ls`, `pyright`, `rust_analyzer`, `tailwindcss`, `ts_ls`,
+      `zls`) no longer take a `capabilities` argument and load as
+      `require 'servers.<name>()'`
+    - `lua/plugins/nvim-lspconfig.lua`: the duplicate `vim.diagnostic.config`
+      setup is removed; the remaining setup stays in `lua/config/lazy.lua`
+    - `lua/plugins/snacks.lua` and `lua/config/lazy.lua`: `vim.loop` replaced
+      by `vim.uv`
+    - `lua/config/globals.lua`: `vim.g.loaded_perl_provider = 0` disables the
+      unused Perl provider, so `:checkhealth` no longer warns about the
+      missing `Neovim::Ext` module
+    - `.luacheckrc`: added the `dd` and `bt` globals; formatting-only changes
+      in `blink-cmp.lua`, `markdown-preview.lua`, `markdown.lua`, `noice.lua`,
+      `nvim-dap.lua` and `utils/diagnostics.lua`
+    - New upstream content this repo did not have yet: Go and Zig support
+      (`lua/servers/gopls.lua`, `lua/servers/zls.lua`, the `zig` treesitter
+      parser, `goimports`/`gofmt` and `zigfmt` formatters, the `golangci-lint`
+      linter)
+    - `config/editors/bugsvim.nix`: added a Home Manager assertion for NeoVim
+      0.12+; `pkgs.neovim` stays unpinned, so a nixpkgs bump from 0.12.7 to
+      0.13.x needs no change in this module
+    - `config/editors/bugsvim.nix`: installs the toolchain the new config calls
+      (`gopls`, `zls`, `go`, `zig`, `gotools`, `golangci-lint`, `rustc`,
+      `cargo`)
+    - Upstream also raised its documented minimum to 0.12 in `README*.md`,
+      `INSTALL*.md`, `WARP.md` and the ten `installers/install-*.sh` scripts;
+      those files are not bundled in this repo
+    - Verified: `stylua --check lua/` and `luacheck lua/` pass in
+      `config/editors/bugsvim-nvim/` (40 files, 0 warnings, 0 errors) and
+      `alejandra --check config/editors/bugsvim.nix` passes, and `nix eval` of
+      `home.activation.bugsvimSetup.data` for `hyprland-btw-vm` succeeds;
+      starting NeoVim with the new config was not tested
+    - Not touched: `config/editors/nixvim.nix` still calls deprecated
+      `vim.hl.on_yank` for NeoVim 0.13
   - `HYPRBTW` is `0.6.0` in `config/hypr/lua/env.lua`, `config/mangowc/env.toml`
     and `config/mangowc/autostart.sh`
   - `config/scripts/config-menu.nix` also probes `$PWD`, so it finds the

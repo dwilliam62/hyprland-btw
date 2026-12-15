@@ -5,12 +5,10 @@
 --   > github: https://github.com/oxalica/nil
 -- ================================================================================================
 
---- @param capabilities table LSP client capabilities (typically from blink-cmp or similar)
 --- @return nil
-return function(capabilities)
+return function()
   vim.lsp.config('nil_ls', {
     cmd = { 'nil' },
-    capabilities = capabilities,
     filetypes = { 'nix' },
   })
 end

@@ -1,6 +1,8 @@
 globals = {
   'vim',
   'Snacks',
+  'dd',
+  'bt',
 }
 
 read_globals = {
