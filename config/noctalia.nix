@@ -77,6 +77,7 @@
 in {
   home.packages = [
     pkgs.noctalia
+    pkgs.luciole
     pkgs.gpu-screen-recorder
   ];
 

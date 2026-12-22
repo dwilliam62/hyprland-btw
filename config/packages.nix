@@ -4,6 +4,7 @@
   environment.systemPackages = with pkgs; [
     # Drews apps
     butterview
+    butterpdf
     ghee
 
     ## Hyprland specific

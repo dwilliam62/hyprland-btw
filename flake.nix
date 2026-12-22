@@ -29,6 +29,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    butterpdf = {
+      url = "git+https://justaguy.dev/drew/butterpdf";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     butterview = {
       url = "git+https://justaguy.dev/drew/butterview";
       inputs.nixpkgs.follows = "nixpkgs";

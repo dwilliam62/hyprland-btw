@@ -26,6 +26,8 @@
         text = builtins.readFile "${inputs.synfetch}/synfetch";
       };
       ghee = inputs.ghee.packages.${final.stdenv.hostPlatform.system}.ghee;
+      butterview = inputs.butterview.packages.${final.stdenv.hostPlatform.system}.butterview;
+      butterpdf = inputs.butterpdf.packages.${final.stdenv.hostPlatform.system}.butterpdf;
 
       # nixpkgs 26.11 made rustPlatform.cargoSetupHook export
       # AWS_LC_SYS_USE_SYSTEM, ZSTD_SYS_USE_PKG_CONFIG, OPENSSL_NO_VENDOR and
@@ -38,7 +40,6 @@
       # Opt it out so the crate builds its bundled AWS-LC again. Harmless on
       # older nixpkgs, which ignores the flag. Drop once nixpkgs fixes it.
       tectonic-unwrapped = prev.tectonic-unwrapped.overrideAttrs {dontCargoUseSystemLibs = true;};
-      butterview = inputs.butterview.packages.${final.stdenv.hostPlatform.system}.butterview;
 
       # Waybar 0.16.0 from the locked nixpkgs-unstable has no binary-cache
       # entry, so every rebuild compiles it from source instead of substituting
@@ -46,7 +47,7 @@
       # config/packages.nix keeps its plain `waybar` entry and nothing is
       # compiled locally. Drop this override once unstable's waybar is cached
       # again.
-      waybar = inputs.nixpkgs-stable.legacyPackages.${prev.stdenv.hostPlatform.system}.waybar;
+      # waybar = inputs.nixpkgs-stable.legacyPackages.${prev.stdenv.hostPlatform.system}.waybar;
 
       # Mango ships its Wayland session entry with a bare `Exec=mango`. greetd's
       # service PATH does not include the system profile, so noctalia-greeter
