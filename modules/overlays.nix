@@ -39,7 +39,7 @@
       #   AWS_LC_SYS_USE_SYSTEM=1 requires a system-installed AWS-LC, but none was found.
       # Opt it out so the crate builds its bundled AWS-LC again. Harmless on
       # older nixpkgs, which ignores the flag. Drop once nixpkgs fixes it.
-      tectonic-unwrapped = prev.tectonic-unwrapped.overrideAttrs {dontCargoUseSystemLibs = true;};
+      #tectonic-unwrapped = prev.tectonic-unwrapped.overrideAttrs {dontCargoUseSystemLibs = true;};
 
       # Waybar 0.16.0 from the locked nixpkgs-unstable has no binary-cache
       # entry, so every rebuild compiles it from source instead of substituting
