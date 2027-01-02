@@ -22,6 +22,7 @@ in {
   imports = [
     ./config/terminals/alacritty.nix
     ./config/editors/bugsvim.nix # bugsvim NeoVIM config
+    ./config/cli/atuin.nix # Atuin shell history
     ./config/cli/cava.nix # Audio visualize Dracula theme (others in file)
     ./config/yazi/default.nix # TUI File Manager
     ./config/terminals/ghostty.nix # Ghostty and ghostty-bg
